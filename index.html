@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Link Shortener</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:400px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+margin-top:10px;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+width:100%;
+border:none;
+background:#22c55e;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.link{
+background:#334155;
+margin-top:10px;
+padding:10px;
+border-radius:6px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.copy{
+cursor:pointer;
+color:#22c55e;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔗 Link Shortener</h2>
+
+<input id="url" placeholder="Enter long URL">
+
+<button onclick="shorten()">Shorten</button>
+
+<div id="links"></div>
+
+</div>
+
+<script>
+
+let links = []
+
+function shorten(){
+
+let url = document.getElementById("url").value
+
+if(url.trim() === "") return
+
+let short = "short.ly/" + Math.random().toString(36).substring(2,7)
+
+links.push({url, short})
+
+document.getElementById("url").value = ""
+
+render()
+
+}
+
+function render(){
+
+let container = document.getElementById("links")
+container.innerHTML = ""
+
+links.forEach((l,index)=>{
+
+let div = document.createElement("div")
+div.className = "link"
+
+div.innerHTML = `
+<span>${l.short}</span>
+<span class="copy" onclick="copyLink('${l.short}')">Copy</span>
+`
+
+container.appendChild(div)
+
+})
+
+}
+
+function copyLink(text){
+
+navigator.clipboard.writeText(text)
+alert("Copied!")
+
+}
+
+</script>
+
+</body>
+</html>
